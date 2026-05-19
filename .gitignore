@@ -1,0 +1,13 @@
+.obsidian/
+.trash/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.swp
+
+# Scratchpads are temporary. Keep the directory, ignore its contents.
+Projects/*/scratchpad/*
+!Projects/*/scratchpad/.gitkeep
+
