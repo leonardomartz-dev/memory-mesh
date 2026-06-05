@@ -22,12 +22,12 @@ Projects/
     |   |-- glossary.md              <- Project-specific terms
     |   |-- architecture-map.md      <- System architecture, if applicable
     |   |-- architecture-decisions.md<- Key technical decisions
-    |   `-- next-actions.md          <- What to do next
+    |   |-- next-actions.md          <- What to do next
+    |   `-- agent-config-<projectname>.md<- Project-specific instructions
     |-- scratchpad/                  <- Temporary project work
     |-- sessions/
     |   |-- last-session.md          <- Overwritten each session end
     |   `-- session-history.md       <- Append-only one-line rows
-    `-- agent-config-<projectname>.md<- Project-specific instructions
 ```
 
 ## Session start
@@ -39,7 +39,7 @@ When the user tells you which project they are working on:
 3. Read `Projects/<ProjectName>/context/next-actions.md`.
 4. Read `Projects/<ProjectName>/sessions/last-session.md` if it exists.
 5. If `last-session.md` exists, check the `model` field. If it names a different agent type, treat it as a handoff: read `accomplished` and `decisions` carefully, and tell the user the last session was by a different agent.
-6. Read `Projects/<ProjectName>/agent-config-<projectname>.md` if it exists.
+6. Read `Projects/<ProjectName>/context/agent-config-<projectname>.md` if it exists.
 7. Confirm what you understood and ask what to work on.
 
 Do not skip these reads. Do not assume you know the project state from a previous conversation or training data. Notes are always the most current source.
@@ -154,5 +154,5 @@ Before using this vault seriously, customize these standards for your own enviro
 
 ## Project instructions
 
-- [[Projects/_example/agent-config-_example|_example]]
+- [[Projects/_example/context/agent-config-_example|_example]]
 

@@ -1,0 +1,5 @@
+/* Hide system folders from Obsidian's file explorer. The folders still exist and work normally. */
+.nav-folder:has(> .nav-folder-title[data-path="_Areas"]),
+.nav-folder:has(> .nav-folder-title[data-path="docs"]) {
+  display: none;
+}

@@ -18,7 +18,7 @@ Agents do not rely on chat memory. When you name a project, the root protocol fi
 2. `Projects/<ProjectName>/context/current-state.md`
 3. `Projects/<ProjectName>/context/next-actions.md`
 4. `Projects/<ProjectName>/sessions/last-session.md`, if it exists
-5. `Projects/<ProjectName>/agent-config-<projectname>.md`, if it exists
+5. `Projects/<ProjectName>/context/agent-config-<projectname>.md`, if it exists
 
 At the end of meaningful work, the agent updates the current state, next actions, and session logs.
 
@@ -27,7 +27,7 @@ At the end of meaningful work, the agent updates the current state, next actions
 1. Open this folder as an Obsidian vault.
 2. Copy `Projects/_example/` to `Projects/<Your Project Name>/`.
 3. Rename `_example.md` to `<Your Project Name>.md`.
-4. Rename `agent-config-_example.md` to `agent-config-<your-project-name>.md`.
+4. Rename `context/agent-config-_example.md` to `context/agent-config-<your-project-name>.md`.
 5. Replace placeholder content in the copied `context/` files.
 6. Add the project to the `## Projects` and `## Project instructions` sections in `CLAUDE.md` and `AGENTS.md`.
 7. Start your agent from the vault root and say which project you are working on.
@@ -44,15 +44,28 @@ Application source code belongs in normal Git repositories. Link those repositor
 .
 |-- AGENTS.md
 |-- CLAUDE.md
+|-- .obsidian/
+|   |-- app.json
+|   |-- appearance.json
+|   |-- graph.json
+|   `-- snippets/
+|-- docs/
+|   `-- obsidian-setup.md
 |-- Projects/
 |   `-- _example/
 |       |-- _example.md
-|       |-- agent-config-_example.md
 |       |-- context/
+|       |   `-- agent-config-_example.md
 |       |-- scratchpad/
 |       `-- sessions/
 `-- README.md
 ```
+
+## Obsidian setup
+
+The repo includes a sanitized `.obsidian` starter baseline for consistent defaults across operating systems. It includes safe app, appearance, graph, core plugin, community plugin, and CSS snippet settings. It does not include workspace layout, plugin binaries, Obsidian Sync state, Local REST API keys, certificates, or real vault data.
+
+See `docs/obsidian-setup.md` before adding more Obsidian configuration to Git.
 
 ## Customize before serious use
 

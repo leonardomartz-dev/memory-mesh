@@ -1,0 +1,8 @@
+{
+  "cssTheme": "Minimal",
+  "baseFontSizeAction": true,
+  "enabledCssSnippets": [
+    "hide-system-folders"
+  ],
+  "nativeMenus": false
+}
