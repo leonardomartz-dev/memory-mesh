@@ -1,73 +1,96 @@
 # Memory Mesh
 
-Memory Mesh is a notes-first project memory system for working with AI agents. The vault is the source of truth. Agents read and update concise Obsidian notes so you can switch between Claude, Codex, Gemini, or other tools without losing project context.
+Memory Mesh is a notes-first project memory system for AI-assisted work in Obsidian. The vault is the source of truth: agents read concise project notes before acting and update them after meaningful work, allowing clean handoffs between Claude, Codex, Gemini, and other tools.
 
-## What this gives you
+## What it provides
 
-- One standard folder per project
-- Short context notes for fast agent startup
-- Session logs for handoffs between tools and models
-- Scratchpads for temporary planning without polluting permanent context
-- A clean split between project memory and app code
-
-## How it works
-
-Agents do not rely on chat memory. When you name a project, the root protocol files tell the agent to read that project's context notes in order:
-
-1. `Projects/<ProjectName>/context/hub.md`
-2. `Projects/<ProjectName>/context/current-state.md`
-3. `Projects/<ProjectName>/context/next-actions.md`
-4. `Projects/<ProjectName>/sessions/last-session.md`, if it exists
-5. `Projects/<ProjectName>/context/agent-config-<projectname>.md`, if it exists
-
-At the end of meaningful work, the agent updates the current state, next actions, and session logs.
+- A canonical project structure and status schema
+- Fast project-first and area-first context loading
+- Cross-agent session handoffs
+- Temporary scratchpads separated from durable project memory
+- Graph-aware Obsidian links and project indexes
+- A clean boundary between vault context and application source code
 
 ## Quick start
 
-1. Open this folder as an Obsidian vault.
-2. Copy `Projects/_example/` to `Projects/<Your Project Name>/`.
-3. Rename `_example.md` to `<Your Project Name>.md`.
-4. Rename `context/agent-config-_example.md` to `context/agent-config-<your-project-name>.md`.
-5. Replace placeholder content in the copied `context/` files.
-6. Add the project to the `## Projects` and `## Project instructions` sections in `CLAUDE.md` and `AGENTS.md`.
-7. Start your agent from the vault root and say which project you are working on.
+1. Select **Use this template** on GitHub and create your own repository.
+2. Clone it and open the repository root as an Obsidian vault.
+3. Read `AGENTS.md` and customize its environment standards.
+4. Copy `Projects/_example/` to `Projects/<Project Name>/`.
+5. Rename `_example.md` and `agent-config-_example.md`.
+6. Replace all `_example` values, dates, links, and placeholder text.
+7. Register the project in `AGENTS.md`, `CLAUDE.md`, and the relevant `_Areas/` map.
+8. Start your agent from the vault root and name the project.
 
-## Two-layer architecture
+The complete project-creation checklist and maintenance protocol are in `AGENTS.md`.
 
-Memory Mesh is for notes, decisions, handoffs, and project state.
+## How agents load context
 
-Application source code belongs in normal Git repositories. Link those repositories from the relevant project notes. This keeps the vault portable and keeps remote coding agents working from GitHub instead of private local folders.
+For a named project, agents read:
 
-## Repository contents
+1. `context/hub.md`
+2. `context/current-state.md`
+3. `context/next-actions.md`
+4. `sessions/last-session.md`, when present
+5. `context/agent-config-<projectname>.md`, when present
+
+For broad or unclear requests, agents start from `_Areas/Areas.md`, use an area map to locate the correct project, and then follow the same project-first sequence.
+
+## Repository structure
 
 ```text
 .
 |-- AGENTS.md
 |-- CLAUDE.md
-|-- .obsidian/
-|   |-- app.json
-|   |-- appearance.json
-|   |-- graph.json
-|   `-- snippets/
+|-- LICENSE
+|-- README.md
+|-- .obsidian/                       # Sanitized, allowlisted starter settings
+|-- _Areas/
+|   |-- Areas.md                     # Broad-theme navigation
+|   `-- Example Area/
+|       `-- Example Area.md
 |-- docs/
 |   `-- obsidian-setup.md
-|-- Projects/
-|   `-- _example/
-|       |-- _example.md
-|       |-- context/
-|       |   `-- agent-config-_example.md
-|       |-- scratchpad/
-|       `-- sessions/
-`-- README.md
+`-- Projects/
+    `-- _example/
+        |-- _example.md              # Graph/navigation index
+        |-- context/
+        |   |-- hub.md
+        |   |-- current-state.md
+        |   |-- next-actions.md
+        |   |-- glossary.md
+        |   |-- architecture-map.md
+        |   |-- architecture-decisions.md
+        |   `-- agent-config-_example.md
+        |-- scratchpad/
+        `-- sessions/
+            `-- session-history.md
 ```
 
-## Obsidian setup
+`last-session.md` is created after the first completed session.
 
-The repo includes a sanitized `.obsidian` starter baseline for consistent defaults across operating systems. It includes safe app, appearance, graph, core plugin, community plugin, and CSS snippet settings. It does not include workspace layout, plugin binaries, Obsidian Sync state, Local REST API keys, certificates, or real vault data.
+## Canonical project rules
 
-See `docs/obsidian-setup.md` before adding more Obsidian configuration to Git.
+- `hub.md` contains machine-readable `status`, optional phase `progress`, and `dashboard.visible`.
+- Every non-index project note links back to its project index.
+- `next-actions.md` contains unchecked tasks only.
+- Completed work moves to `current-state.md`.
+- `architecture-decisions.md` is append-only.
+- `scratchpad/` contains temporary work and is cleaned when work completes.
+- Areas are maps; durable project memory belongs under `Projects/`.
 
-## Customize before serious use
+## Two-layer architecture
 
-Edit the generic standards in `CLAUDE.md` and `AGENTS.md` for your environment. Remove anything that does not match how you deploy, sync, or secure projects.
+Use Memory Mesh for project state, decisions, requirements, handoffs, and knowledge. Keep deployable application code in a normal Git repository, then record that repository URL in the project's `hub.md` and `current-state.md`.
 
+Do not store secrets, API keys, certificates, private keys, or credentials in the vault.
+
+## Obsidian configuration
+
+The repository includes sanitized `.obsidian` defaults for app behavior, appearance, graph settings, core plugins, a community-plugin enable list, and one CSS snippet. It excludes workspace layouts, plugin binaries, Sync state, Local REST API data, secrets, and machine-specific paths.
+
+Read [`docs/obsidian-setup.md`](docs/obsidian-setup.md) before committing additional Obsidian settings.
+
+## License
+
+Memory Mesh is available under the [MIT License](LICENSE).

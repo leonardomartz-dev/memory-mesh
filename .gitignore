@@ -25,6 +25,5 @@ desktop.ini
 *.swp
 
 # Scratchpads are temporary. Keep the directory, ignore its contents.
-Projects/*/scratchpad/*
-!Projects/*/scratchpad/.gitkeep
-
+Projects/**/scratchpad/*
+!Projects/**/scratchpad/.gitkeep

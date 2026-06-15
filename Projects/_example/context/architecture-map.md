@@ -1,9 +1,11 @@
 ---
 project: _example
-last-modified: 2026-05-19
+last-modified: 2026-06-15
 ---
 
 # _example - Architecture Map
+
+Project: [[Projects/_example/_example|_example]]
 
 Use this note when the project has systems, modules, services, data flows, or integrations worth mapping.
 
@@ -19,5 +21,4 @@ Use this note when the project has systems, modules, services, data flows, or in
 
 ## External dependencies
 
-- None logged yet.
-
+None logged.

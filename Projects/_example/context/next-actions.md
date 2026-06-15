@@ -1,22 +1,23 @@
 ---
 project: _example
-last-modified: 2026-05-19
+last-modified: 2026-06-15
 ---
 
 # _example - Next Actions
 
+Project: [[Projects/_example/_example|_example]]
+
 ## Immediate
 
-1. Replace the placeholder context notes with real project information.
-2. Define the first concrete outcome.
-3. Decide where application code lives, if this project has code.
+- [ ] Replace placeholder context with real project information.
+- [ ] Define the first concrete outcome and success criteria.
+- [ ] Create and link the application code repository, if applicable.
 
 ## Upcoming
 
-- Add architecture notes if the project needs them.
-- Add glossary terms when repeated vocabulary appears.
+- [ ] Add architecture details when system boundaries are known.
+- [ ] Add glossary terms when repeated vocabulary appears.
 
 ## Backlog
 
-- Capture nice-to-have ideas here, not in `current-state.md`.
-
+- [ ] Capture nonessential ideas for later evaluation.

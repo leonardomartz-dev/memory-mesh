@@ -1,27 +1,31 @@
 ---
 project: _example
-last-modified: 2026-05-19
+status: planning
+progress: 0/4
+last-modified: 2026-06-15
+dashboard:
+  visible: true
 ---
 
-# _example - Hub
+# _example
 
-## Status
-
-Planning
+Project: [[Projects/_example/_example|_example]]
 
 ## Purpose
 
-Describe what this project exists to do and who it is for.
+Describe what this project exists to accomplish and who it serves.
+
+## Status
+
+Planning - initial scope and success criteria are being defined.
+
+## Owner
+
+Replace with the responsible person or team.
 
 ## Current objective
 
-Define the current phase or immediate outcome.
-
-## Core principles
-
-- Principle 1
-- Principle 2
-- Principle 3
+Define the first concrete outcome.
 
 ## Phases
 
@@ -34,13 +38,16 @@ Define the current phase or immediate outcome.
 
 0 of 4 phases complete - 0%
 
-## Key links
-
-- [[Projects/_example/context/current-state|current-state]]
-- [[Projects/_example/context/next-actions|next-actions]]
-- [[Projects/_example/context/glossary|glossary]]
-
 ## Side tasks
 
 - Example side task - Planning
 
+## Blockers
+
+None.
+
+## Key links
+
+- [[Projects/_example/context/current-state|Current state]]
+- [[Projects/_example/context/next-actions|Next actions]]
+- [[Projects/_example/context/glossary|Glossary]]

@@ -4,92 +4,198 @@
 
 This is a Memory Mesh Obsidian vault. It is the source of truth for all projects. You do not hold project memory - these notes do. Read them before doing anything.
 
-This file follows the Agent Skills specification. If you are Claude Code, read [[CLAUDE.md]] instead; it contains the same instructions optimized for you.
+This file follows the Agent Skills specification. If you are Claude Code, read [[CLAUDE.md]] instead; it contains the same protocol.
 
 ## Vault structure
 
 ```text
+_Areas/
+|-- Areas.md                              <- Area index for broad or unclear starts
+`-- <AreaName>/
+    `-- <AreaName>.md                     <- Lightweight map linking to project indexes
 Projects/
-|-- context/                         <- System-level notes; do not create or modify files here unless explicitly asked
-|   |-- hub.md                       <- System overview
-|   |-- current-state.md             <- Where the system itself stands
-|   `-- glossary.md                  <- Shared terminology
-`-- <ProjectName>/                   <- One folder per project
-    |-- <ProjectName>.md             <- Navigation index for Obsidian graph; do not edit
+`-- <ProjectName>/
+    |-- <ProjectName>.md                  <- Navigation index; do not edit during normal work
     |-- context/
-    |   |-- hub.md                   <- Project overview and purpose
-    |   |-- current-state.md         <- Where things stand right now
-    |   |-- glossary.md              <- Project-specific terms
-    |   |-- architecture-map.md      <- System architecture, if applicable
-    |   |-- architecture-decisions.md<- Key technical decisions
-    |   |-- next-actions.md          <- What to do next
-    |   `-- agent-config-<projectname>.md<- Project-specific instructions
-    |-- scratchpad/                  <- Temporary project work
-    |-- sessions/
-    |   |-- last-session.md          <- Overwritten each session end
-    |   `-- session-history.md       <- Append-only one-line rows
+    |   |-- hub.md                        <- Canonical overview and project status
+    |   |-- current-state.md              <- Current reality and recent changes
+    |   |-- glossary.md                   <- Project-specific terms
+    |   |-- architecture-map.md           <- System architecture, if applicable
+    |   |-- architecture-decisions.md     <- Append-only technical decisions
+    |   |-- next-actions.md               <- Immediate, upcoming, and backlog actions
+    |   `-- agent-config-<projectname>.md <- Project-specific agent instructions
+    |-- scratchpad/                       <- Temporary working notes
+    `-- sessions/
+        |-- last-session.md               <- Overwritten at session end
+        `-- session-history.md            <- Append-only one-line session rows
 ```
+
+Nested projects are allowed. The nearest ancestor folder containing both `<ProjectName>.md` and `context/hub.md` is the owning project.
+
+## Canonical hub format
+
+Every `hub.md` must use this frontmatter:
+
+```yaml
+---
+project: Project Name
+status: planning
+progress: 0/4
+last-modified: YYYY-MM-DD
+dashboard:
+  visible: true
+---
+```
+
+Allowed project statuses are `planning`, `active`, and `done`. Omit `progress` only when the project has no phases.
+
+Use body sections in this order:
+
+```text
+# Project Name
+Project: [[Projects/Project Name/Project Name|Project Name]]
+## Purpose
+## Status
+## Owner
+## Current objective
+## Phases
+## Progress
+## Side tasks        (optional)
+## Blockers
+## Related projects  (optional)
+## Key links         (optional)
+```
+
+`status` and `progress` frontmatter are machine truth. Keep their prose sections synchronized.
+
+## Project backlinks
+
+Every non-index project note must contain a body backlink directly below its H1:
+
+```text
+Project: [[Projects/Project Name/Project Name|Project Name]]
+```
+
+If the note has no H1, place the backlink after frontmatter. For nested projects, link to the nearest owning project index. Do not add this backlink to the project index itself.
 
 ## Session start
 
-When the user tells you which project they are working on:
+### Project-first start
+
+When the user names a project:
 
 1. Read `Projects/<ProjectName>/context/hub.md`.
 2. Read `Projects/<ProjectName>/context/current-state.md`.
 3. Read `Projects/<ProjectName>/context/next-actions.md`.
 4. Read `Projects/<ProjectName>/sessions/last-session.md` if it exists.
-5. If `last-session.md` exists, check the `model` field. If it names a different agent type, treat it as a handoff: read `accomplished` and `decisions` carefully, and tell the user the last session was by a different agent.
+5. Check the `model` field. If it names another agent type, treat the notes as a handoff and tell the user.
 6. Read `Projects/<ProjectName>/context/agent-config-<projectname>.md` if it exists.
-7. Confirm what you understood and ask what to work on.
+7. Confirm the current objective, state, pending work, and blockers before acting.
 
-Do not skip these reads. Do not assume you know the project state from a previous conversation or training data. Notes are always the most current source.
+Do not skip these reads. Notes are always more current than model memory.
+
+### Area-first start
+
+When the user starts with a broad theme, life area, question, or unclear project:
+
+1. Read [[_Areas/Areas|Areas]].
+2. Read the most relevant linked area map.
+3. Use it to identify candidate projects or knowledge notes.
+4. Tell the user which area and path you used.
+5. If one project is clearly relevant, follow the project-first start.
+6. If several projects are plausible, ask which one to open.
+
+Areas are navigation maps only. Project memory belongs under `Projects/`.
+
+## Creating a project
+
+When the user explicitly asks to create a project:
+
+1. Copy `Projects/_example/` to `Projects/<ProjectName>/`.
+2. Rename `_example.md` to `<ProjectName>.md`.
+3. Rename `agent-config-_example.md` to `agent-config-<projectname>.md`, using a stable lowercase filename slug.
+4. Replace every `_example`, placeholder date, placeholder link, and placeholder instruction.
+5. Populate the canonical `hub.md` frontmatter and body.
+6. Add project backlinks to every non-index note.
+7. Keep `next-actions.md` limited to unchecked tasks under `Immediate`, `Upcoming`, and `Backlog`.
+8. Add path-qualified project links to the `## Projects` sections of both `AGENTS.md` and `CLAUDE.md`.
+9. Add the project-specific instruction link to both files if an agent config is retained.
+10. Add the project to the relevant `_Areas/` map, or create a lightweight area map when needed.
+11. For deployable software, create a private code repository before implementation, make an initial commit, push it, and record the repository URL in `hub.md` and `current-state.md`.
+12. Validate frontmatter, required files, backlinks, and wikilinks.
+
+Do not create project content under `_Areas/`.
+
+## Removing a project
+
+Only remove a project when the user explicitly requests it:
+
+1. Confirm whether the project should be archived externally or permanently deleted.
+2. Remove its entries from `AGENTS.md`, `CLAUDE.md`, and relevant area maps.
+3. Remove or update operational dependency links from other projects.
+4. Delete the project folder only after explicit confirmation.
+5. Refresh external dashboards or indexes that consume vault metadata.
+6. Validate that no unresolved wikilinks remain.
+
+## Routine vault maintenance
+
+- Keep root project lists and area maps synchronized with `Projects/`.
+- Check hubs for valid frontmatter and synchronized status/progress prose.
+- Check non-index project notes for the correct nearest-project backlink.
+- Review unresolved and ambiguous wikilinks after structural changes.
+- Keep area maps lightweight; move durable content into project or knowledge notes.
+- Do not commit workspace state, plugin binaries, caches, Sync metadata, or secrets.
+- Periodically verify that backup/sync and external dashboards still read the vault correctly.
 
 ## Session end
 
-When the user says they are done, or when a major task is complete:
+When the user is done or a major task is complete:
 
-1. Update `current-state.md` with what changed.
-2. Update `next-actions.md` if priorities shifted.
-3. If a phase was completed, update `hub.md`: status line, current objective, and progress count.
-4. If architecture changed, update `architecture-map.md` or `architecture-decisions.md`.
-5. Append the current `last-session.md` content to `session-history.md` as one row: `| YYYY-MM-DD | model | one-line summary |`.
-6. Overwrite `last-session.md` with the current session: date, model, accomplished, decisions, pending.
-7. If a new project was created this session, remind the user to update any external project dashboard or sync tool they use.
+1. Capture durable ideas, requirements, decisions, tasks, and open questions in the nearest appropriate project note.
+2. Update `current-state.md` with what changed.
+3. Update `next-actions.md` if priorities shifted. Remove completed work from it.
+4. If a phase completed, update `hub.md` status, current objective, progress frontmatter, and progress prose.
+5. If architecture changed, update `architecture-map.md` or append to `architecture-decisions.md`.
+6. If `last-session.md` exists, append it as one row in `session-history.md`: `| YYYY-MM-DD | model | one-line summary |`.
+7. Overwrite `last-session.md` with date, model, accomplished, decisions, and pending.
+8. Delete scratchpad files whose tracked work is complete.
+9. If a project was created, remind the user to refresh external dashboards or sync tools.
 
 Ask before writing if you are unsure what changed.
 
-## Guardrails
+## Editing guardrails
 
 ### You may edit
 
-- `Projects/<ProjectName>/context/current-state.md` - update at session end.
-- `Projects/<ProjectName>/context/next-actions.md` - update if priorities shifted.
-- `Projects/<ProjectName>/context/architecture-map.md` - update if architecture changed.
-- `Projects/<ProjectName>/context/architecture-decisions.md` - append new decisions only; never delete existing ones.
-- `Projects/<ProjectName>/context/glossary.md` - add terms only.
-- `Projects/<ProjectName>/sessions/last-session.md` - overwrite at session end.
-- `Projects/<ProjectName>/sessions/session-history.md` - append one row only; never rewrite history.
-- `Projects/<ProjectName>/scratchpad/` - create and edit freely. At session end, delete scratchpad files whose tracked work is complete.
-- `Projects/<ProjectName>/context/hub.md` - update status, current objective, and progress only when a phase completes.
+- `current-state.md` at session end.
+- `next-actions.md` when priorities change.
+- `architecture-map.md` when architecture changes.
+- `architecture-decisions.md` by appending decisions only.
+- `glossary.md` by adding terms only.
+- `agent-config-<projectname>.md` only when the user asks to change project instructions.
+- `last-session.md` by overwriting it at session end.
+- `session-history.md` by appending one row only.
+- `scratchpad/` freely while work is active.
+- `hub.md` only for confirmed phase/status changes and side-task maintenance.
 
 ### You may not
 
-- Create files in `Projects/context/` unless the user explicitly asks.
-- Create new governance, protocol, template, or rules files anywhere in the vault.
-- Edit `CLAUDE.md` or `AGENTS.md` unless the user explicitly asks.
-- Edit `Projects/<ProjectName>/<ProjectName>.md` index files.
-- Edit files belonging to a project other than the one the user named.
-- Declare a project complete, closed, or change its phase status without user confirmation.
-- Create context note types beyond `hub`, `current-state`, `glossary`, `next-actions`, `architecture-map`, and `architecture-decisions`.
-- Delete existing notes unless the user explicitly asks.
+- Create project content under `_Areas/`.
+- Create new governance, protocol, template, or rule files unless explicitly requested.
+- Edit `AGENTS.md` or `CLAUDE.md` except when explicitly requested or when registering a newly created/removed project.
+- Edit project index notes during normal work.
+- Edit another project's files unless the user names it.
+- Declare a project done or change phase status without confirmation.
+- Create context note types outside the defined set.
+- Delete existing notes without explicit permission. Completed scratchpad files are the exception.
 
 ## Bug fixes on completed projects
 
-Treat bug fixes as maintenance micro-cycles. Do not reopen phases or change project completion status.
+Treat bug fixes as maintenance micro-cycles; do not reopen completed phases.
 
-1. Add an entry to `hub.md` under `## Side tasks`: `Bug: <label> - Active`.
-2. Use `scratchpad/` for working notes while the fix is in progress. Delete those files when done.
-3. At session end, append a bug entry block to `current-state.md`:
+1. Add `Bug: <label> - Active` under `hub.md` `## Side tasks`.
+2. Use `scratchpad/` while investigating.
+3. Append this block to `current-state.md` when fixed:
 
    ```text
    ### Bug: <label>
@@ -97,62 +203,66 @@ Treat bug fixes as maintenance micro-cycles. Do not reopen phases or change proj
    - **Symptom:** what the user observed
    - **Root cause:** why it happened
    - **Fix:** what changed and where
-   - **Validated:** how it was confirmed working
+   - **Validated:** how it was confirmed
    ```
 
-4. Mark the side task `Completed` in `hub.md` once fixed and validated.
-5. Log in `last-session.md`: `Bug fix: <label> - <root cause> -> <fix>`.
+4. Mark the side task `Completed` after validation.
+5. Log `Bug fix: <label> - <root cause> -> <fix>` in `last-session.md`.
+6. Delete completed bug scratchpad files.
 
-## hub.md rule
+## next-actions.md format
 
-`hub.md` is read-only during normal sessions. It is the stable project reference. The only normal exception is when a phase is completed in the session; then update status, current objective, and progress to match `current-state.md`.
+```markdown
+## Immediate
+- [ ] ...
 
-`hub.md` may include an optional `## Side tasks` section:
+## Upcoming
+- [ ] ...
 
-```text
-## Side tasks
-
-- Label - Planning
-- Label - Active
-- Label - Completed
+## Backlog
+- [ ] ...
 ```
 
-Allowed statuses are `Planning`, `Active`, and `Completed`.
+Keep completed work in `current-state.md`, not `next-actions.md`.
 
-`hub.md` may include an optional `## Related projects` section for concrete dependencies:
+## Linking rules
 
-```text
-## Related projects
+- Use path-qualified wikilinks when duplicate names exist or are likely.
+- Area maps link to project indexes: `[[Projects/X/X|X]]`.
+- Operational dependencies link to hubs: `[[Projects/X/context/hub|X]]`.
+- Deep knowledge links point to the exact note.
+- Escape aliases inside tables: `[[path\|Alias]]`.
+- Related projects require a concrete dependency and a one-sentence explanation.
 
-- [[Projects/X/context/hub|X]] - one sentence describing the relationship
-```
+## General rules
 
-Do not add links based on shared theme or technology alone.
-
-## Rules
-
-- Notes are the authority. If your memory or training data conflicts with the notes, the notes win.
-- Use Obsidian Flavored Markdown. Use `[[wikilinks]]` for internal links.
-- Be token-efficient. Keep notes concise and useful for the next agent.
-- Do not reorganize the vault without asking.
-- One project at a time. Only read and modify files for the project the user named unless told otherwise.
-- Log your model name in session logs.
+- Notes are the authority.
+- Use Obsidian Flavored Markdown.
+- Keep notes concise and useful to the next agent.
+- Do not reorganize the vault without permission.
+- Work on one named project at a time.
+- Log the model name in every session handoff.
+- Never store secrets, tokens, private keys, or credentials in the vault.
+- Keep application code in normal Git repositories; keep Memory Mesh focused on context.
 
 ## Standards to customize
 
-Before using this vault seriously, customize these standards for your own environment:
+Before serious use, document your own:
 
-- Authentication: decide how web-accessible projects are protected before building them.
-- Infrastructure: document your deployment, tunneling, DNS, or hosting conventions.
-- App code: keep deployable source code in normal Git repositories. Link those repos from project notes.
-- Secrets: never store secrets in the vault.
-- Remote agents: use GitHub or another shared code host for app code so remote agents are not dependent on a private local folder.
+- Authentication requirements for web projects.
+- Hosting, deployment, DNS, and tunneling conventions.
+- Git identity and repository ownership.
+- Backup or synchronization strategy.
+- External dashboards and automation that consume vault notes.
+
+## Areas
+
+- [[_Areas/Areas|Areas]]
 
 ## Projects
 
-- [[_example]]
+- [[Projects/_example/_example|_example]]
 
 ## Project instructions
 
 - [[Projects/_example/context/agent-config-_example|_example]]
-

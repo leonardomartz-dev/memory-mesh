@@ -1,17 +1,19 @@
 ---
 project: _example
-last-modified: 2026-05-19
+last-modified: 2026-06-15
 ---
 
 # _example - Current State
 
+Project: [[Projects/_example/_example|_example]]
+
 ## Status
 
-Planning. Replace this with the current project status.
+Planning. The project scaffold exists; scope and first outcome still need definition.
 
 ## What is working
 
-- Nothing logged yet.
+- Canonical Memory Mesh project structure is in place.
 
 ## What changed recently
 
@@ -19,9 +21,9 @@ Planning. Replace this with the current project status.
 
 ## What is blocked
 
-- Nothing logged yet.
+Nothing logged.
 
 ## Notes for next agent
 
-- Read `hub.md`, this file, `next-actions.md`, and any `last-session.md` before starting.
-
+- Replace all placeholder content before beginning implementation.
+- Record a deployable code repository here if the project has application code.
