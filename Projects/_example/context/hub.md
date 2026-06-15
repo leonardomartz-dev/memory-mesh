@@ -42,6 +42,10 @@ Define the first concrete outcome.
 
 - Example side task - Planning
 
+## Subprojects
+
+- [[Projects/_example/subprojects/_example-subproject/_example-subproject|_example-subproject]] - recurring initiative with independent state and one bounded task
+
 ## Blockers
 
 None.

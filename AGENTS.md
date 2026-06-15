@@ -25,12 +25,26 @@ Projects/
     |   |-- next-actions.md               <- Immediate, upcoming, and backlog actions
     |   `-- agent-config-<projectname>.md <- Project-specific agent instructions
     |-- scratchpad/                       <- Temporary working notes
-    `-- sessions/
+    |-- sessions/
         |-- last-session.md               <- Overwritten at session end
         `-- session-history.md            <- Append-only one-line session rows
+    `-- subprojects/
+        `-- <SubprojectName>/
+            |-- <SubprojectName>.md
+            |-- context/
+            |   |-- hub.md                <- Must include parent: <ProjectName>
+            |   |-- current-state.md
+            |   `-- next-actions.md
+            `-- <TaskName>/               <- Direct child; no tasks/ container
+                |-- <TaskName>.md
+                `-- context/              <- Optional for non-trivial tasks
+                    |-- hub.md             <- Must include parent: <SubprojectName>
+                    `-- current-state.md
 ```
 
-Nested projects are allowed. The nearest ancestor folder containing both `<ProjectName>.md` and `context/hub.md` is the owning project.
+The hierarchy has three levels maximum: project -> subproject -> task. Tasks cannot have children.
+
+Create a subproject only when work recurs across multiple sessions and needs independent current state. Create a task folder only when bounded work needs its own files or dependencies; otherwise use a checkbox in the parent `next-actions.md`.
 
 ## Canonical hub format
 
@@ -61,12 +75,30 @@ Project: [[Projects/Project Name/Project Name|Project Name]]
 ## Phases
 ## Progress
 ## Side tasks        (optional)
+## Subprojects       (optional; project/work-context hubs only)
+## Tasks             (optional; subproject hubs only)
 ## Blockers
 ## Related projects  (optional)
 ## Key links         (optional)
 ```
 
 `status` and `progress` frontmatter are machine truth. Keep their prose sections synchronized.
+
+Subproject and task hubs also require:
+
+```yaml
+parent: Parent Name
+```
+
+Use one path-qualified entry per child:
+
+```markdown
+## Subprojects
+- [[Projects/Parent/subprojects/Child/Child|Child]] - one-sentence description
+
+## Tasks
+- [[Projects/Parent/subprojects/Child/Task/Task|Task]] - one-sentence description
+```
 
 ## Project backlinks
 
@@ -107,6 +139,32 @@ When the user starts with a broad theme, life area, question, or unclear project
 
 Areas are navigation maps only. Project memory belongs under `Projects/`.
 
+### Subproject-first start
+
+When the user names a subproject:
+
+1. Read the parent project `context/hub.md`.
+2. Read the parent `current-state.md` only when directly relevant.
+3. Read the subproject `context/hub.md`.
+4. Read the subproject `current-state.md`.
+5. Read the subproject `next-actions.md`.
+6. Read its `sessions/last-session.md` if present and check for a model handoff.
+7. Load related entities only when directly referenced.
+
+Do not load sibling subprojects automatically.
+
+### Task-first start
+
+When the user names a task:
+
+1. Read the parent project `context/hub.md`.
+2. Read the owning subproject `context/hub.md`.
+3. Read the subproject `current-state.md` only when relevant.
+4. Read the task `context/hub.md` and `current-state.md` when present.
+5. Load task files and dependencies as needed.
+
+Do not load sibling tasks or sibling subprojects automatically.
+
 ## Creating a project
 
 When the user explicitly asks to create a project:
@@ -125,6 +183,21 @@ When the user explicitly asks to create a project:
 12. Validate frontmatter, required files, backlinks, and wikilinks.
 
 Do not create project content under `_Areas/`.
+
+## Creating subprojects and tasks
+
+### Subproject
+
+Create a subproject only when both are true:
+
+- Work will recur across multiple sessions.
+- It needs current state independent of the parent.
+
+It must also need at least one of: its own next actions, independent decisions, or durable outputs. Create it under `Projects/<Parent>/subprojects/<Name>/`, add `parent:` to its hub, and list it under the parent hub's `## Subprojects`.
+
+### Task
+
+Create a task folder only for bounded work that needs files or dependencies. Place it directly under the subproject folder, never inside a `tasks/` container. Add `parent:` to a task hub when one exists and list the task under the subproject hub's `## Tasks`.
 
 ## Removing a project
 
@@ -177,6 +250,7 @@ Ask before writing if you are unsure what changed.
 - `session-history.md` by appending one row only.
 - `scratchpad/` freely while work is active.
 - `hub.md` only for confirmed phase/status changes and side-task maintenance.
+- Subproject/task hubs for parent fields, child listings, and confirmed state changes.
 
 ### You may not
 
@@ -188,6 +262,9 @@ Ask before writing if you are unsure what changed.
 - Declare a project done or change phase status without confirmation.
 - Create context note types outside the defined set.
 - Delete existing notes without explicit permission. Completed scratchpad files are the exception.
+- Create a subproject for one-time work that belongs in `next-actions.md`.
+- Create a `tasks/` container.
+- Create a fourth hierarchy level; tasks cannot have children.
 
 ## Bug fixes on completed projects
 

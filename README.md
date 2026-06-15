@@ -5,6 +5,7 @@ Memory Mesh is a notes-first project memory system for AI-assisted work in Obsid
 ## What it provides
 
 - A canonical project structure and status schema
+- A strict project -> subproject -> task hierarchy
 - Fast project-first and area-first context loading
 - Cross-agent session handoffs
 - Temporary scratchpads separated from durable project memory
@@ -63,8 +64,20 @@ For broad or unclear requests, agents start from `_Areas/Areas.md`, use an area 
         |   |-- architecture-decisions.md
         |   `-- agent-config-_example.md
         |-- scratchpad/
-        `-- sessions/
-            `-- session-history.md
+        |-- sessions/
+        |   `-- session-history.md
+        `-- subprojects/
+            `-- _example-subproject/
+                |-- _example-subproject.md
+                |-- context/
+                |   |-- hub.md
+                |   |-- current-state.md
+                |   `-- next-actions.md
+                `-- _example-task/
+                    |-- _example-task.md
+                    `-- context/
+                        |-- hub.md
+                        `-- current-state.md
 ```
 
 `last-session.md` is created after the first completed session.
@@ -72,6 +85,10 @@ For broad or unclear requests, agents start from `_Areas/Areas.md`, use an area 
 ## Canonical project rules
 
 - `hub.md` contains machine-readable `status`, optional phase `progress`, and `dashboard.visible`.
+- Subproject and task hubs include `parent:` frontmatter.
+- Projects list recurring independent initiatives under `## Subprojects`.
+- Subprojects list bounded child work under `## Tasks`.
+- Tasks are direct children of subprojects and cannot have children.
 - Every non-index project note links back to its project index.
 - `next-actions.md` contains unchecked tasks only.
 - Completed work moves to `current-state.md`.
