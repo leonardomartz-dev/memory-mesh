@@ -74,7 +74,6 @@ Project: [[Projects/Project Name/Project Name|Project Name]]
 ## Current objective
 ## Phases
 ## Progress
-## Side tasks        (optional)
 ## Subprojects       (optional; project/work-context hubs only)
 ## Tasks             (optional; subproject hubs only)
 ## Blockers
@@ -249,7 +248,7 @@ Ask before writing if you are unsure what changed.
 - `last-session.md` by overwriting it at session end.
 - `session-history.md` by appending one row only.
 - `scratchpad/` freely while work is active.
-- `hub.md` only for confirmed phase/status changes and side-task maintenance.
+- `hub.md` only for confirmed phase/status changes. Otherwise treat it as read-only.
 - Subproject/task hubs for parent fields, child listings, and confirmed state changes.
 
 ### You may not
@@ -270,7 +269,7 @@ Ask before writing if you are unsure what changed.
 
 Treat bug fixes as maintenance micro-cycles; do not reopen completed phases.
 
-1. Add `Bug: <label> - Active` under `hub.md` `## Side tasks`.
+1. Add `Bug: <label> - Active` under `next-actions.md` `## Side tasks`.
 2. Use `scratchpad/` while investigating.
 3. Append this block to `current-state.md` when fixed:
 
@@ -298,9 +297,14 @@ Treat bug fixes as maintenance micro-cycles; do not reopen completed phases.
 
 ## Backlog
 - [ ] ...
+
+## Side tasks
+- Label - Planning
+- Label - Active
+- Label - Completed
 ```
 
-Keep completed work in `current-state.md`, not `next-actions.md`.
+Keep completed work out of `Immediate`/`Upcoming`/`Backlog` — move it to `current-state.md` instead. `## Side tasks` is the exception: it holds work outside any phase (small improvements, experiments, recurring housekeeping, bug fixes on completed projects). Side tasks use a `Planning`/`Active`/`Completed` status label instead of being removed on completion — keep completed ones listed as the record; do not migrate them to `current-state.md`. Add this section only when side tasks exist, and keep each entry to one line.
 
 ## Linking rules
 
